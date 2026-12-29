@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="google-site-verification" content="c6WAex9aMhf8SzoRbLUUxVOYCtfliuRvsJlRgQ_ySCk" />
+    <meta name="theme-color" content="#0d5c46" />
+    <meta
+      name="description"
+      content="دانلود مستقیم اپلیکیشن تامارکا (TAMARKA) - بزرگ‌ترین بازار آنلاین خرید، فروش، ملکیت، موتر و خدمات در ۳۴ ولایت افغانستان با پرداخت امن."
+    />
+    <meta
+      name="keywords"
+      content="دانلود مستقیم تامارکا, دانلود اپلیکیشن تامارکا, تامارکا, TAMARKA, بازار آنلاین افغانستان, خرید و فروش آنلاین در افغانستان"
+    />
+    <title>تامارکا | دانلود مستقیم اپلیکیشن تامارکا (TAMARKA) - بازار آنلاین افغانستان</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="/icon.svg"
+    />
+    <meta property="og:title" content="تامارکا | دانلود مستقیم اپلیکیشن تامارکا - بازار آنلاین افغانستان" />
+    <meta
+      property="og:description"
+      content="دانلود مستقیم برنامه تامارکا برای اندروید و خرید و فروش امن در سراسر افغانستان."
+    />
+    <meta property="og:image" content="https://i.ibb.co/XrNx8jMT/image-2d41d9a2.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://i.ibb.co/XrNx8jMT/image-2d41d9a2.jpg">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+    </script>
+    <style>
+      a[href*="bolt.new"], a[href*="stackblitz.com"], div[class*="bolt-badge"], iframe[src*="bolt"] {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+      }
+    </style>
+    <script>
+      function killBoltBadge(root) {
+        if (!root) return;
+        root.querySelectorAll('*').forEach(el => {
+          if (el.shadowRoot) {
+            killBoltBadge(el.shadowRoot);
+          }
+          const text = el.textContent || '';
+          const href = el.getAttribute ? (el.getAttribute('href') || '') : '';
+          if (
+            (text.trim() === 'Made in Bolt' || href.includes('bolt.new')) &&
+            el.tagName !== 'HTML' &&
+            el.tagName !== 'BODY' &&
+            el.tagName !== 'SCRIPT'
+          ) {
+            let target = el;
+            while (target.parentElement && target.parentElement !== document.body && target.parentElement.innerText.trim() === 'Made in Bolt') {
+              target = target.parentElement;
+            }
+            target.style.setProperty('display', 'none', 'important');
+            target.remove();
+          }
+        });
+      }
+      setInterval(() => killBoltBadge(document), 20);
+    </script>
+  </body>
+</html>
+
